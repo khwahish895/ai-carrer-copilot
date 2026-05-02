@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bg: #f4f7fa;
+  --color-sidebar: #0f172a;
+  --color-card: #ffffff;
+  --color-text-main: #1e293b;
+  --color-text-sub: #64748b;
+  --color-accent: #3b82f6;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-border: #e2e8f0;
+}
+
+@layer base {
+  html, body {
+    @apply bg-bg text-text-main font-sans antialiased h-screen overflow-hidden;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card border border-border rounded-xl p-5 shadow-sm;
+  }
+  
+  .sidebar-item {
+    @apply px-3 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer flex items-center gap-3;
+  }
+  
+  .sidebar-item-inactive {
+    @apply text-slate-400 hover:text-white hover:bg-white/5;
+  }
+  
+  .sidebar-item-active {
+    @apply text-white bg-accent/15;
+  }
+
+  .skill-tag {
+    @apply inline-flex px-2.5 py-1 rounded-md text-xs font-medium mr-1.5 mb-2;
+  }
+  
+  .skill-have {
+    @apply bg-blue-50 text-blue-700;
+  }
+  
+  .skill-miss {
+    @apply bg-orange-50 text-orange-700 border border-orange-200 border-dashed;
+  }
+}
+
